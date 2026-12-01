@@ -1,0 +1,250 @@
+{
+  "entities": {
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Private user root record anchoring user-scoped financial collections.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "createdAt", "updatedAt"]
+    },
+    "PayrollConfig": {
+      "title": "PayrollConfig",
+      "description": "User payroll settings for the 5th business day salary and 20th advance cycles.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "grossSalary": {
+          "type": "number"
+        },
+        "inssDiscount": {
+          "type": "number"
+        },
+        "mealAllowanceDiscount": {
+          "type": "number"
+        },
+        "otherDiscounts": {
+          "type": "number"
+        },
+        "advanceAmount": {
+          "type": "number"
+        },
+        "salaryPayDay": {
+          "type": "integer"
+        },
+        "advancePayDay": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "grossSalary",
+        "inssDiscount",
+        "mealAllowanceDiscount",
+        "otherDiscounts",
+        "advanceAmount",
+        "salaryPayDay",
+        "advancePayDay",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ExpenseItem": {
+      "title": "ExpenseItem",
+      "description": "Monthly bill or expense assigned to either the salary or advance cycle.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "cycle": {
+          "type": "string",
+          "enum": ["salary", "advance"],
+          "maxLength": 10
+        },
+        "date": {
+          "type": "string",
+          "maxLength": 10
+        },
+        "monthRef": {
+          "type": "integer"
+        },
+        "yearRef": {
+          "type": "integer"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 150
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "amount": {
+          "type": "number"
+        },
+        "paidAmount": {
+          "type": "number"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "paid"],
+          "maxLength": 10
+        },
+        "isPrincipal": {
+          "type": "boolean"
+        },
+        "installmentCurrent": {
+          "type": "integer"
+        },
+        "installmentTotal": {
+          "type": "integer"
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "cycle",
+        "date",
+        "monthRef",
+        "yearRef",
+        "description",
+        "category",
+        "amount",
+        "paidAmount",
+        "status",
+        "isPrincipal",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "InvestmentMonth": {
+      "title": "InvestmentMonth",
+      "description": "Monthly CDB reserve contribution plan and actual deposit record.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "yearRef": {
+          "type": "integer"
+        },
+        "monthNumber": {
+          "type": "integer"
+        },
+        "monthLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "targetContribution": {
+          "type": "number"
+        },
+        "realContribution": {
+          "type": "number"
+        },
+        "estimatedReturnRate": {
+          "type": "number"
+        },
+        "accumulatedBalance": {
+          "type": "number"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "completed"],
+          "maxLength": 15
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "yearRef",
+        "monthNumber",
+        "monthLabel",
+        "targetContribution",
+        "realContribution",
+        "estimatedReturnRate",
+        "accumulatedBalance",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "Root user document owned by the authenticated user."
+    },
+    "/users/{userId}/payroll/{payrollId}": {
+      "schema": { "$ref": "#/entities/PayrollConfig" },
+      "description": "User payroll configuration document."
+    },
+    "/users/{userId}/expenses/{expenseId}": {
+      "schema": { "$ref": "#/entities/ExpenseItem" },
+      "description": "User monthly expense and bill entries."
+    },
+    "/users/{userId}/investments/{investmentId}": {
+      "schema": { "$ref": "#/entities/InvestmentMonth" },
+      "description": "User monthly CDB investment contribution records."
+    }
+  }
+}

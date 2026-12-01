@@ -1,0 +1,6 @@
+{
+  "name": "FluxoFin - SaaS de Gestão Financeira Pessoal",
+  "description": "Plataforma SaaS e app instalável (PWA) para controle financeiro inteligente, gestão de salário, adiantamento, faturas, contas fixas e metas de investimento.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
